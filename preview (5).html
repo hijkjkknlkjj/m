@@ -1,0 +1,575 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>نوا | پیام‌رسان هوشمند</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
+
+:root{
+ --navy:#102951;
+ --blue:#2868cb;
+ --light:#edf4ff;
+ --bg:#f4f7fc;
+ --white:#fff;
+ --text:#1b2b45;
+ --muted:#7c8aa0;
+ --border:#e4ebf5;
+ --green:#21a675;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:var(--bg);
+ color:var(--text);
+ font-family:Vazirmatn,Tahoma,sans-serif;
+}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer;border:0}
+.hidden{display:none!important}
+#loginPage{
+ min-height:100vh;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ padding:20px;
+}
+.login{
+ width:100%;
+ max-width:430px;
+ background:white;
+ padding:30px;
+ border-radius:25px;
+ box-shadow:0 15px 50px #17365b12;
+}
+.logo{
+ width:70px;height:70px;
+ border-radius:23px;
+ display:grid;place-items:center;
+ color:white;font-size:38px;font-weight:800;
+ background:linear-gradient(145deg,#4488ed,#102951);
+ margin:auto auto 15px;
+}
+h1,h2,h3,p{margin-top:0}
+.center{text-align:center}
+.muted{color:var(--muted);font-size:13px}
+.field{margin:13px 0}
+.field label{display:block;font-size:13px;margin-bottom:7px;color:var(--muted)}
+input,textarea,select{
+ width:100%;padding:12px 14px;
+ border:1px solid var(--border);
+ border-radius:13px;
+ background:#fbfcff;
+ outline:none;
+}
+input:focus,textarea:focus{border-color:var(--blue)}
+.primary{
+ background:var(--blue);color:white;
+ padding:12px 17px;border-radius:13px;
+ font-weight:700;
+}
+.secondary{
+ background:var(--light);color:var(--blue);
+ padding:11px 15px;border-radius:13px;
+}
+.full{width:100%}
+.tabs{display:flex;gap:8px;margin:18px 0}
+.tabs button{flex:1}
+#app{min-height:100vh}
+.header{
+ height:75px;background:white;
+ border-bottom:1px solid var(--border);
+ display:flex;align-items:center;
+ justify-content:space-between;
+ padding:0 25px;position:sticky;top:0;z-index:5;
+}
+.brand{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:800;color:var(--navy)}
+.brand .logo{width:42px;height:42px;font-size:23px;border-radius:14px;margin:0}
+.header-actions{display:flex;align-items:center;gap:10px}
+.avatar{
+ width:39px;height:39px;border-radius:50%;
+ background:var(--light);color:var(--blue);
+ display:grid;place-items:center;font-weight:800;
+}
+.layout{display:grid;grid-template-columns:235px 1fr;gap:20px;max-width:1250px;margin:22px auto;padding:0 18px}
+.sidebar,.content{
+ background:white;border:1px solid var(--border);
+ border-radius:22px;padding:17px;
+}
+.sidebar{height:max-content;position:sticky;top:95px}
+.nav{
+ display:flex;align-items:center;gap:12px;
+ width:100%;padding:13px 12px;
+ border-radius:13px;background:white;
+ color:#566780;text-align:right;margin:4px 0;
+}
+.nav.active{background:var(--light);color:var(--blue);font-weight:700}
+.nav-icon{width:25px;text-align:center;font-size:18px}
+.hero{
+ padding:25px;border-radius:20px;
+ background:linear-gradient(115deg,#102951,#3278d8);
+ color:white;margin-bottom:18px;
+}
+.hero p{color:#dce9ff;margin-bottom:0}
+.hero h1{font-size:25px;margin-bottom:8px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}
+.card{
+ border:1px solid var(--border);
+ border-radius:17px;padding:17px;
+ background:white;
+}
+.card h3{margin-bottom:7px}
+.card p{font-size:13px;color:var(--muted)}
+.card-icon{
+ width:43px;height:43px;
+ border-radius:14px;background:var(--light);
+ color:var(--blue);display:grid;place-items:center;
+ font-size:21px;margin-bottom:13px;
+}
+.section{display:none}
+.section.active{display:block}
+.section-title{
+ display:flex;align-items:center;
+ justify-content:space-between;gap:10px;
+ margin-bottom:16px;
+}
+.section-title h2{font-size:20px;margin:0}
+.item{
+ padding:14px;border:1px solid var(--border);
+ border-radius:15px;margin-top:10px;
+ display:flex;justify-content:space-between;
+ align-items:center;gap:10px;
+}
+.item h3{font-size:15px;margin:0 0 5px}
+.item p{font-size:12px;color:var(--muted);margin:0}
+.form-row{display:flex;gap:9px;margin:10px 0}
+.form-row>*{flex:1;min-width:0}
+.chat-window{
+ height:310px;overflow:auto;
+ border:1px solid var(--border);
+ border-radius:15px;padding:12px;margin:13px 0;
+}
+.message{
+ background:var(--light);
+ border-radius:13px;padding:10px 13px;
+ margin:7px 0;max-width:85%;
+}
+.message.mine{background:#e5f7ef;margin-right:auto}
+.message small{display:block;color:var(--muted);font-size:10px;margin-top:5px}
+.empty{text-align:center;color:var(--muted);padding:30px}
+.notice{
+ background:#fff8e9;color:#95631a;
+ padding:12px;border-radius:12px;font-size:12px;
+ margin-top:13px;
+}
+.footer{text-align:center;color:var(--muted);font-size:11px;padding:25px}
+@media(max-width:750px){
+ .layout{grid-template-columns:1fr;padding:0 10px}
+ .sidebar{position:static;display:flex;overflow:auto;padding:8px;gap:4px}
+ .nav{white-space:nowrap;width:auto;padding:10px}
+ .nav-icon{display:none}
+ .grid{grid-template-columns:1fr}
+ .header{padding:0 12px}
+ .brand{font-size:19px}
+ .content{padding:13px}
+}
+</style>
+</head>
+<body>
+
+<section id="loginPage">
+ <div class="login">
+  <div class="logo">ن</div>
+  <h1 class="center" style="color:#102951">به نوا خوش آمدی</h1>
+  <p class="center muted">پیام‌رسان، ارتباط و یادگیری هوشمند</p>
+
+  <div class="tabs">
+   <button class="primary" id="loginTab" onclick="setMode('login')">ورود</button>
+   <button class="secondary" id="registerTab" onclick="setMode('register')">ثبت‌نام</button>
+  </div>
+
+  <div class="field hidden" id="nameField">
+   <label>نام و نام خانوادگی</label>
+   <input id="name" placeholder="نام شما">
+  </div>
+  <div class="field">
+   <label>شماره موبایل</label>
+   <input id="phone" placeholder="شماره موبایل">
+  </div>
+  <div class="field">
+   <label>رمز عبور</label>
+   <input id="password" type="password" placeholder="رمز عبور">
+  </div>
+  <button class="primary full" onclick="authenticate()">ورود به نوا</button>
+  <p class="muted center" id="authMessage"></p>
+  <div class="notice">این نمونه اطلاعات حساب را فقط در همین مرورگر نگهداری می‌کند و برای استفاده واقعی چندکاربره باید به سرور متصل شود.</div>
+ </div>
+</section>
+
+<div id="app" class="hidden">
+ <header class="header">
+  <div class="brand"><div class="logo">ن</div> نوا</div>
+  <div class="header-actions">
+   <span id="headerName" class="muted"></span>
+   <div class="avatar" id="headerAvatar">ن</div>
+   <button class="secondary" onclick="logout()">خروج</button>
+  </div>
+ </header>
+
+ <div class="layout">
+  <aside class="sidebar">
+   <button class="nav active" onclick="showPage('home',this)"><span class="nav-icon">⌂</span>خانه</button>
+   <button class="nav" onclick="showPage('chats',this)"><span class="nav-icon">▤</span>گفتگوها</button>
+   <button class="nav" onclick="showPage('classes',this)"><span class="nav-icon">▣</span>کلاس آنلاین</button>
+   <button class="nav" onclick="showPage('ai',this)"><span class="nav-icon">✧</span>هوش مصنوعی</button>
+   <button class="nav" onclick="showPage('contacts',this)"><span class="nav-icon">♙</span>مخاطبان</button>
+   <button class="nav" onclick="showPage('profile',this)"><span class="nav-icon">◉</span>حساب کاربری</button>
+   <button class="nav" onclick="showPage('settings',this)"><span class="nav-icon">⚙</span>تنظیمات</button>
+  </aside>
+
+  <main class="content">
+
+   <section id="home" class="section active">
+    <div class="hero">
+     <h1 id="welcome">سلام!</h1>
+     <p>در نوا با دوستانت ارتباط برقرار کن و کلاس‌های خودت را بساز.</p>
+    </div>
+    <div class="grid">
+     <div class="card">
+      <div class="card-icon">▤</div>
+      <h3>پیام‌رسان</h3>
+      <p>گفتگو، گروه و کانال</p>
+      <button class="secondary" onclick="showPage('chats')">ورود</button>
+     </div>
+     <div class="card">
+      <div class="card-icon">▣</div>
+      <h3>کلاس آنلاین</h3>
+      <p>ساخت کلاس و دعوت دانش‌آموزان</p>
+      <button class="secondary" onclick="showPage('classes')">ورود</button>
+     </div>
+     <div class="card">
+      <div class="card-icon">✧</div>
+      <h3>هوش مصنوعی</h3>
+      <p>دستیار هوشمند نوا</p>
+      <button class="secondary" onclick="showPage('ai')">ورود</button>
+     </div>
+     <div class="card">
+      <div class="card-icon">◉</div>
+      <h3>پروفایل</h3>
+      <p>مدیریت حساب کاربری</p>
+      <button class="secondary" onclick="showPage('profile')">ورود</button>
+     </div>
+    </div>
+   </section>
+
+   <section id="chats" class="section">
+    <div class="section-title"><h2>گفتگوهای من</h2></div>
+    <div class="form-row">
+     <input id="roomName" placeholder="نام گروه یا کانال">
+     <select id="roomType"><option value="گروه">گروه</option><option value="کانال">کانال</option><option value="شخصی">شخصی</option></select>
+     <button class="primary" onclick="createRoom()">ساخت</button>
+    </div>
+    <div id="roomList"></div>
+    <div id="chatPanel" class="hidden">
+     <h3 id="chatTitle"></h3>
+     <div id="chatWindow" class="chat-window"></div>
+     <div class="form-row">
+      <input id="chatInput" placeholder="پیام خود را بنویسید">
+      <button class="primary" onclick="sendMessage()">ارسال</button>
+     </div>
+    </div>
+   </section>
+
+   <section id="classes" class="section">
+    <div class="section-title"><h2>کلاس‌های آنلاین</h2></div>
+    <div class="card">
+     <h3>ساخت کلاس جدید</h3>
+     <div class="field"><input id="className" placeholder="نام کلاس"></div>
+     <div class="field"><input id="classDescription" placeholder="توضیحات کلاس"></div>
+     <button class="primary" onclick="createClass()">ساخت کلاس</button>
+    </div>
+    <div class="card" style="margin-top:12px">
+     <h3>ورود به کلاس</h3>
+     <div class="form-row">
+      <input id="classCode" placeholder="کد دعوت کلاس">
+      <button class="secondary" onclick="joinClass()">عضویت</button>
+     </div>
+    </div>
+    <div id="classList"></div>
+   </section>
+
+   <section id="ai" class="section">
+    <div class="section-title"><h2>هوش مصنوعی نوا</h2></div>
+    <div class="hero">
+     <h1>دستیار هوشمند</h1>
+     <p>سؤالت را بنویس تا در نسخه نمایشی پاسخ آزمایشی بگیری.</p>
+    </div>
+    <div id="aiWindow" class="chat-window">
+     <div class="message">سلام! من دستیار نمایشی نوا هستم. چه کمکی از دستم برمی‌آید؟</div>
+    </div>
+    <div class="form-row">
+     <input id="aiInput" placeholder="سؤالت را بنویس">
+     <button class="primary" onclick="askAI()">ارسال</button>
+    </div>
+    <div class="notice">پاسخ‌های این نسخه آزمایشی هستند؛ برای هوش مصنوعی واقعی باید API یک مدل هوش مصنوعی به سرور متصل شود.</div>
+   </section>
+
+   <section id="contacts" class="section">
+    <h2>مخاطبان</h2>
+    <div class="empty">برای جستجوی کاربران و افزودن مخاطب، سرور و سامانه جستجوی کاربران باید فعال شود.</div>
+   </section>
+
+   <section id="profile" class="section">
+    <h2>حساب کاربری</h2>
+    <div class="card">
+     <div class="avatar" id="profileAvatar">ن</div>
+     <h3 id="profileName"></h3>
+     <p id="profilePhone" class="muted"></p>
+     <div class="field">
+      <label>تغییر نام نمایشی</label>
+      <input id="newName">
+     </div>
+     <button class="primary" onclick="saveProfile()">ذخیره تغییرات</button>
+    </div>
+   </section>
+
+   <section id="settings" class="section">
+    <h2>تنظیمات نوا</h2>
+    <div class="item"><div><h3>حریم خصوصی</h3><p>مدیریت اطلاعات حساب</p></div><span>›</span></div>
+    <div class="item"><div><h3>اعلان‌ها</h3><p>تنظیم اعلان‌های برنامه</p></div><span>›</span></div>
+    <div class="item"><div><h3>زبان</h3><p>فارسی</p></div><span>›</span></div>
+    <div class="item"><div><h3>درباره نوا</h3><p>نسخه آزمایشی ۱٫۰</p></div><span>›</span></div>
+   </section>
+
+  </main>
+ </div>
+ <div class="footer">نوا | ارتباطی نو، تجربه‌ای تازه</div>
+</div>
+
+<script>
+let mode="register";
+let currentUser=null;
+let activeRoom=null;
+
+function getData(key){
+ try{return JSON.parse(localStorage.getItem(key))||[]}
+ catch{return []}
+}
+function saveData(key,value){
+ localStorage.setItem(key,JSON.stringify(value));
+}
+function setMode(m){
+ mode=m;
+ document.getElementById("nameField").classList.toggle("hidden",m==="login");
+ document.getElementById("loginTab").className=m==="login"?"primary":"secondary";
+ document.getElementById("registerTab").className=m==="register"?"primary":"secondary";
+}
+function authenticate(){
+ const name=document.getElementById("name").value.trim();
+ const phone=document.getElementById("phone").value.trim();
+ const password=document.getElementById("password").value;
+ const users=getData("nava_users");
+ if(!phone||!password){
+  return authError("شماره و رمز عبور را وارد کنید.");
+ }
+ if(mode==="register"){
+  if(!name)return authError("نام خود را وارد کنید.");
+  if(password.length<8)return authError("رمز عبور باید حداقل ۸ نویسه باشد.");
+  if(users.some(u=>u.phone===phone))return authError("این شماره قبلاً ثبت شده است.");
+  currentUser={name,phone,password};
+  users.push(currentUser);
+  saveData("nava_users",users);
+ }else{
+  currentUser=users.find(u=>u.phone===phone&&u.password===password);
+  if(!currentUser)return authError("شماره یا رمز اشتباه است.");
+ }
+ localStorage.setItem("nava_current",phone);
+ startApp();
+}
+function authError(msg){
+ document.getElementById("authMessage").textContent=msg;
+}
+function startApp(){
+ const phone=localStorage.getItem("nava_current");
+ currentUser=getData("nava_users").find(u=>u.phone===phone);
+ if(!currentUser)return;
+ document.getElementById("loginPage").classList.add("hidden");
+ document.getElementById("app").classList.remove("hidden");
+ document.getElementById("headerName").textContent=currentUser.name;
+ document.getElementById("headerAvatar").textContent=currentUser.name[0];
+ document.getElementById("welcome").textContent="سلام "+currentUser.name+"!";
+ document.getElementById("profileName").textContent=currentUser.name;
+ document.getElementById("profilePhone").textContent=currentUser.phone;
+ document.getElementById("profileAvatar").textContent=currentUser.name[0];
+ document.getElementById("newName").value=currentUser.name;
+ renderRooms();
+ renderClasses();
+}
+function logout(){
+ localStorage.removeItem("nava_current");
+ location.reload();
+}
+function showPage(id,btn){
+ document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ document.querySelectorAll(".nav").forEach(n=>n.classList.remove("active"));
+ if(btn)btn.classList.add("active");
+}
+function createRoom(){
+ const name=document.getElementById("roomName").value.trim();
+ if(!name)return alert("نام گفتگو را وارد کنید.");
+ const rooms=getData("nava_rooms");
+ rooms.push({
+  id:Date.now(),
+  name,
+  type:document.getElementById("roomType").value,
+  owner:currentUser.phone,
+  messages:[],
+  invite:Math.random().toString(36).slice(2,8).toUpperCase()
+ });
+ saveData("nava_rooms",rooms);
+ document.getElementById("roomName").value="";
+ renderRooms();
+}
+function renderRooms(){
+ const rooms=getData("nava_rooms").filter(r=>r.owner===currentUser.phone);
+ const list=document.getElementById("roomList");
+ list.innerHTML="";
+ if(!rooms.length){
+  list.innerHTML='<div class="empty">هنوز گفتگویی نساخته‌اید.</div>';
+  return;
+ }
+ rooms.forEach(r=>{
+  const div=document.createElement("div");
+  div.className="item";
+  const info=document.createElement("div");
+  const h=document.createElement("h3");
+  h.textContent=r.name;
+  const p=document.createElement("p");
+  p.textContent=r.type+" • کد دعوت: "+r.invite;
+  info.append(h,p);
+  const b=document.createElement("button");
+  b.className="secondary";
+  b.textContent="باز کردن";
+  b.onclick=()=>openRoom(r.id);
+  div.append(info,b);
+  list.append(div);
+ });
+}
+function openRoom(id){
+ activeRoom=id;
+ const room=getData("nava_rooms").find(r=>r.id===id);
+ document.getElementById("chatPanel").classList.remove("hidden");
+ document.getElementById("chatTitle").textContent=room.name;
+ renderMessages();
+}
+function renderMessages(){
+ const room=getData("nava_rooms").find(r=>r.id===activeRoom);
+ const box=document.getElementById("chatWindow");
+ box.innerHTML="";
+ room.messages.forEach(m=>{
+  const div=document.createElement("div");
+  div.className="message"+(m.phone===currentUser.phone?" mine":"");
+  const text=document.createElement("span");
+  text.textContent=m.name+": "+m.text;
+  div.append(text);
+  box.append(div);
+ });
+ box.scrollTop=box.scrollHeight;
+}
+function sendMessage(){
+ const input=document.getElementById("chatInput");
+ const text=input.value.trim();
+ if(!text||!activeRoom)return;
+ const rooms=getData("nava_rooms");
+ const room=rooms.find(r=>r.id===activeRoom);
+ room.messages.push({name:currentUser.name,phone:currentUser.phone,text});
+ saveData("nava_rooms",rooms);
+ input.value="";
+ renderMessages();
+}
+function createClass(){
+ const name=document.getElementById("className").value.trim();
+ const desc=document.getElementById("classDescription").value.trim();
+ if(!name)return alert("نام کلاس را وارد کنید.");
+ const classes=getData("nava_classes");
+ const invite=Math.random().toString(36).slice(2,8).toUpperCase();
+ classes.push({
+  id:Date.now(),name,desc,invite,
+  owner:currentUser.phone,
+  members:[currentUser.phone]
+ });
+ saveData("nava_classes",classes);
+ document.getElementById("className").value="";
+ document.getElementById("classDescription").value="";
+ alert("کلاس ساخته شد. کد دعوت: "+invite);
+ renderClasses();
+}
+function joinClass(){
+ const code=document.getElementById("classCode").value.trim().toUpperCase();
+ const classes=getData("nava_classes");
+ const c=classes.find(x=>x.invite===code);
+ if(!c)return alert("کلاس پیدا نشد.");
+ if(!c.members.includes(currentUser.phone)){
+  c.members.push(currentUser.phone);
+  saveData("nava_classes",classes);
+ }
+ document.getElementById("classCode").value="";
+ renderClasses();
+ alert("به کلاس پیوستید.");
+}
+function renderClasses(){
+ const classes=getData("nava_classes").filter(c=>c.members.includes(currentUser.phone));
+ const list=document.getElementById("classList");
+ list.innerHTML="";
+ if(!classes.length){
+  list.innerHTML='<div class="empty">هنوز عضو کلاسی نیستید.</div>';
+  return;
+ }
+ classes.forEach(c=>{
+  const div=document.createElement("div");
+  div.className="item";
+  const info=document.createElement("div");
+  const h=document.createElement("h3");
+  h.textContent=c.name;
+  const p=document.createElement("p");
+  p.textContent=c.desc+" • کد دعوت: "+c.invite;
+  info.append(h,p);
+  div.append(info);
+  list.append(div);
+ });
+}
+function askAI(){
+ const input=document.getElementById("aiInput");
+ const text=input.value.trim();
+ if(!text)return;
+ const box=document.getElementById("aiWindow");
+ const q=document.createElement("div");
+ q.className="message mine";
+ q.textContent=text;
+ box.append(q);
+ const a=document.createElement("div");
+ a.className="message";
+ a.textContent="این نسخه نمایشی نوا هنوز به موتور هوش مصنوعی متصل نیست. برای پاسخ واقعی باید سرویس هوش مصنوعی را از طریق سرور متصل کنیم.";
+ box.append(a);
+ input.value="";
+ box.scrollTop=box.scrollHeight;
+}
+function saveProfile(){
+ const name=document.getElementById("newName").value.trim();
+ if(!name)return alert("نام را وارد کنید.");
+ const users=getData("nava_users");
+ const u=users.find(x=>x.phone===currentUser.phone);
+ u.name=name;
+ saveData("nava_users",users);
+ currentUser=u;
+ startApp();
+ alert("نام ذخیره شد.");
+}
+if(localStorage.getItem("nava_current"))startApp();
+else setMode("register");
+</script>
+</body>
+</html>
